@@ -24,7 +24,6 @@ wss.on("connection", (ws) => {
       return;
     }
 
-    // Forward signaling only inside room
     if (ws.roomId && rooms[ws.roomId]) {
       rooms[ws.roomId].forEach(client => {
         if (client !== ws && client.readyState === WebSocket.OPEN) {
@@ -34,11 +33,7 @@ wss.on("connection", (ws) => {
     }
   });
 
-//   ws.on("close", () => {
-//     if (ws.roomId && rooms[ws.roomId]) {
-//       rooms[ws.roomId] = rooms[ws.roomId].filter(c => c !== ws);
-//     }
-//   });
+
 ws.on("close", () => {
   if (ws.roomId && rooms[ws.roomId]) {
     rooms[ws.roomId] =
