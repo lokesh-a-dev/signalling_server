@@ -34,11 +34,22 @@ wss.on("connection", (ws) => {
     }
   });
 
-  ws.on("close", () => {
-    if (ws.roomId && rooms[ws.roomId]) {
-      rooms[ws.roomId] = rooms[ws.roomId].filter(c => c !== ws);
+//   ws.on("close", () => {
+//     if (ws.roomId && rooms[ws.roomId]) {
+//       rooms[ws.roomId] = rooms[ws.roomId].filter(c => c !== ws);
+//     }
+//   });
+ws.on("close", () => {
+  if (ws.roomId && rooms[ws.roomId]) {
+    rooms[ws.roomId] =
+      rooms[ws.roomId].filter(client => client !== ws);
+
+    if (rooms[ws.roomId].length === 0) {
+      delete rooms[ws.roomId];
     }
-  });
+  }
+});
+
 });
 
 console.log("Signaling server running on port:", PORT);
